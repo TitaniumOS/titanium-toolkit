@@ -429,7 +429,7 @@ TEST_F(ImageViewTest, SharesTheFreedesktopThumbnailCache)
     fs::create_directories(kThumbnailDirectory);
     const std::string path = writePng("a b[1].png", 300, 150, kThumbnailDirectory);
     // The URI key is file:///tmp/titanium-toolkit-thumbnail-test/a%20b[1].png.
-    const fs::path cached = fs::path(titanium::base::paths::cacheHome()) / "thumbnails/large/c32fda64f3ffbd3ab831d5adc027bd5e.png";
+    const fs::path cached = fs::path(titanium::base::paths::cacheHome()) / "thumbnails/large/aa0ccdca14e0b2adba9c8ecec0fc99bf.png";
     fs::remove(cached);
 
     Shown shown = show(path, {200, 100}, ImageView::FillMode::PreserveAspectCrop, 1,

@@ -6,6 +6,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdlib>
+#include <ctime>
 #include <filesystem>
 
 #include "base/event_loop.h"
@@ -701,7 +702,14 @@ TEST(ControlsTest, CalendarIconShowsTheDate)
         host(window, std::make_unique<ThemeIcon>(name, size), {double(size), double(size)});
         return window.grab();
     };
+    const auto digitsOfToday = [] {
+        return titanium::base::DateTime::fromSecondsSinceEpoch(std::time(nullptr)).date.day >= 10 ? 2 : 1;
+    };
+    const int digitsBefore = digitsOfToday();
     const Image image = grab("office-calendar", 64);
+    // If the day turned between the clock reads, the drawing may carry
+    // either day; the smaller digit count is then the permissive bound.
+    const int digits = std::min(digitsBefore, digitsOfToday());
     ASSERT_EQ(image.width(), 64);
     int weekday = 0;
     for (int y = 14; y < 22; ++y) {
@@ -720,7 +728,10 @@ TEST(ControlsTest, CalendarIconShowsTheDate)
                 ++day;
         }
     }
-    EXPECT_GT(day, 30);
+    // A day of one digit draws about half the ink of two; the floor must
+    // hold on every day of the month, not only the one the test was
+    // written on, while an undrawn slot stays near zero either way.
+    EXPECT_GT(day, digits == 2 ? 30 : 14);
     EXPECT_LT(day, 44 * 19 * 6 / 10);
 
     const auto reddish = [](const Image& small) {
