@@ -450,7 +450,7 @@ TEST_F(ImageViewTest, SharesTheFreedesktopThumbnailCache)
     std::fputs("not an image", file);
     std::fclose(file);
     const fs::path marker = fs::path(titanium::base::paths::cacheHome())
-            / "thumbnails/fail/titanium/7727b713e72d1077247ab07020b1c845.png";
+            / "thumbnails/fail/titanium/aa0d72af6edc1303c136c3425e283e55.png";
     fs::remove(marker);
     Shown failed = show(broken, {100, 100}, ImageView::FillMode::Stretch, 1,
                         [](ImageView* view) { view->setThumbnail(true); });
