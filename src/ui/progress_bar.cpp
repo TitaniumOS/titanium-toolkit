@@ -60,7 +60,8 @@ void ProgressBar::paint(Painter& painter)
 {
     const Theme& theme = Theme::current();
     const RectF bounds = localRect();
-    const double radius = std::min(bounds.width, bounds.height) / 2;
+    // Softly rectangular, capped by the bar's own height.
+    const double radius = std::min(theme.smallRadius, std::min(bounds.width, bounds.height) / 2);
     painter.fillRoundedRect(bounds, radius, theme.alternateBackground);
     if (m_indeterminate) {
         const double width = std::max(bounds.height, bounds.width / 3);

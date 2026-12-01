@@ -22,6 +22,8 @@ enum class ColorId : uint16_t {
     DisabledText,
     Highlight,
     HighlightedText,
+    // The theme's borders and separators, as Theme holds them.
+    Border,
 
     // A destructive action, such as deleting.
     DestructiveAction,
@@ -61,6 +63,8 @@ enum class ColorId : uint16_t {
     SwitchTrack,
     SwitchTrackOn,
     SwitchHandle,
+    // The handle over the accent track: the accent's readable ink.
+    SwitchHandleOn,
 
     SliderTrack,
     SliderTrackFilled,

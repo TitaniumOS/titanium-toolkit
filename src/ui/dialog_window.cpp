@@ -129,7 +129,8 @@ static Color pressedAccent(Color accent)
 void DialogButton::paint(Painter& painter)
 {
     const RectF bounds = localRect();
-    const double radius = bounds.height / 2;
+    // A softly rectangular button, not a pill.
+    const double radius = Theme::current().mediumRadius;
     const bool pressed = isEnabled() && m_pressed;
     if (m_destructive) {
         const Color red = color(ColorId::DialogButtonDestructiveBackground);

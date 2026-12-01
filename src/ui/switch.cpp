@@ -70,7 +70,10 @@ void Switch::paintIndicator(Painter& painter, const RectF& rect)
     const double travel = rect.width - kHandle - 2 * kHandleMargin;
     const RectF handle = {rect.x + kHandleMargin + travel * m_handle,
                           rect.y + (rect.height - kHandle) / 2, kHandle, kHandle};
-    painter.drawSmoothRectangle(handle, kHandle / 2, color(ColorId::SwitchHandle));
+    // The handle follows the track: neutral white over the neutral track,
+    // the accent's readable ink over the accent.
+    painter.drawSmoothRectangle(handle, kHandle / 2,
+                                mix(color(ColorId::SwitchHandle), color(ColorId::SwitchHandleOn), m_color));
     painter.restore();
 }
 

@@ -276,7 +276,8 @@ protected:
             fill = m_bar->hoverColor();
         if (fill.a > 0) {
             const Color edge = selected ? m_bar->colors().get(ColorId::WindowTabBarSelectedEdge) : Color{0, 0, 0, 0};
-            painter.drawSmoothRectangle(pill, pill.height / 2, fill, edge.a > 0 ? 1 : 0, edge);
+            // The selected tab is a softly rectangular pill, like the controls.
+            painter.drawSmoothRectangle(pill, Theme::current().mediumRadius, fill, edge.a > 0 ? 1 : 0, edge);
         }
         // Between two resting tabs only; a raised or hovered pill has its own edge.
         if (!m_bar->sliding() && i < m_bar->count() - 1 && i != m_bar->m_current && !hovered()
@@ -395,7 +396,7 @@ void WindowTabBar::CloseButton::paint(Painter& painter)
     const Color text = m_bar->textColor();
     if (m_hovered) {
         const Color plate = m_pressed ? withAlpha(text, 0.16) : m_bar->hoverColor();
-        painter.fillRoundedRect(bounds, bounds.height / 2, plate);
+        painter.fillRoundedRect(bounds, Theme::current().smallRadius, plate);
     }
     const Rect box = painter.snappedRect(bounds);
     sk_sp<SkImage> glyph = IconLoader::instance().glyph("close", box.width, text);
@@ -494,7 +495,8 @@ protected:
     void paint(Painter& painter) override
     {
         const RectF pill = localRect().adjusted(2, 2, -2, -2);
-        painter.drawRoundedRect(pill, {pill.height / 2, 0, Corners::Circular}, m_fill, 1, m_border);
+        // Matches the selected tab's softly rectangular geometry.
+        painter.drawRoundedRect(pill, {Theme::current().mediumRadius, 0, Corners::Circular}, m_fill, 1, m_border);
     }
 
 private:

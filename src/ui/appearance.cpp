@@ -16,11 +16,6 @@ static constexpr const char* kService = "org.titanium.Services";
 static constexpr const char* kPath = "/org/titanium/Services/Appearance";
 static constexpr const char* kInterface = "org.titanium.Services.Appearance";
 
-// The accents, in the order of the setting's index.
-static const Color kAccents[] = {
-    accent::blue, accent::red, accent::green, accent::purple, accent::pink, accent::orange, accent::grey,
-};
-
 AppearanceWatcher::AppearanceWatcher(base::dbus::Connection& connection)
     : m_connection(connection)
 {
@@ -96,7 +91,7 @@ int AppearanceWatcher::replied(sd_bus_message* reply, void* data, sd_bus_error*)
 void AppearanceWatcher::apply(sd_bus_message* reply)
 {
     bool dark = Theme::current().darkMode;
-    int accent = 0;
+    int accent = accent::silver;
     double pointSize = Theme::current().fontPointSize;
     std::string family = Theme::current().fontFamily;
     std::string fixedFamily = Theme::current().fixedFontFamily;
@@ -152,8 +147,10 @@ void AppearanceWatcher::apply(sd_bus_message* reply)
     sd_bus_message_exit_container(reply);
 
     Theme theme = dark ? Theme::dark() : Theme::light();
-    if (accent >= 0 && accent < int(std::size(kAccents)))
-        theme.highlight = kAccents[accent];
+    // The accent carries its own readable ink; Titanium Silver in the dark
+    // appearance is light and takes dark ink, every other accent white.
+    theme.highlight = accent::entry(accent).color(dark);
+    theme.highlightedText = accent::entry(accent).foreground(dark);
     theme.fontPointSize = pointSize;
     theme.fontFamily = family;
     theme.fixedFontFamily = fixedFamily;

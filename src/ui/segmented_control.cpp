@@ -301,8 +301,11 @@ void SegmentedControl::paint(Painter& painter)
     const RectF bounds = localRect();
     const Color plate = color(ColorId::SegmentedControlPlate);
     const double tabRadius = theme.smallRadius + 2;
+    // The segmented track and its plate are softly rectangular, like the
+    // buttons they sit among.
+    const double segmentedRadius = theme.mediumRadius - m_plateInset;
     if (m_style == Style::Segmented) {
-        painter.drawRoundedRect(bounds, {bounds.height / 2},
+        painter.drawRoundedRect(bounds, {theme.mediumRadius},
                                 m_trackColor ? m_trackColor->resolve() : color(ColorId::SegmentedControlTrack));
     } else {
         painter.drawRoundedRect(bounds, {tabRadius, 0, themeCorners()}, color(ColorId::SegmentedTabBackground));
@@ -313,9 +316,9 @@ void SegmentedControl::paint(Painter& painter)
     const RectF highlight = plateRect();
     if (m_style == Style::Segmented) {
         // A plain rectangle with a drop shadow: Gaussian deviation (radius + 1) / 3.33.
-        painter.drawShadow(highlight, highlight.height / 2, 1.2, color(ColorId::SegmentedControlPlateShadow),
+        painter.drawShadow(highlight, segmentedRadius + 1, 1.2, color(ColorId::SegmentedControlPlateShadow),
                            {0, 1});
-        painter.drawSmoothRectangle(highlight, highlight.height / 2, plate);
+        painter.drawSmoothRectangle(highlight, segmentedRadius, plate);
     } else {
         // Concentric with the bar through the inset.
         const Color shadow = color(ColorId::SegmentedTabPlateShadow);

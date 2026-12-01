@@ -129,7 +129,8 @@ void HeaderButton::paintSegment(Painter& painter)
         const RectF group = parent()->localRect();
         const RectF plate {group.x - geometry().x, group.y - geometry().y, group.width, group.height};
         painter.save();
-        painter.clipRoundedRect(plate, plate.height / 2);
+        // A softly rectangular plate behind the segment group.
+        painter.clipRoundedRect(plate, Theme::current().smallRadius);
         const Color overlay = dark ? Color::rgb(0xFFFFFF) : Color::rgb(0x000000);
         painter.fillRect(localRect(), overlay.withAlpha(pressed ? 0.08 : 0.04));
         painter.restore();

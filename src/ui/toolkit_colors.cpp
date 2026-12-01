@@ -22,10 +22,11 @@ void addToolkitColors(ColorMixer& mixer, const Theme& theme)
     mixer[ColorId::DisabledText] = theme.disabledText;
     mixer[ColorId::Highlight] = theme.highlight;
     mixer[ColorId::HighlightedText] = theme.highlightedText;
+    mixer[ColorId::Border] = theme.border;
 
     mixer[ColorId::DestructiveAction] = dark ? Color::rgb(0xFF453A) : Color::rgb(0xD92D20);
-    mixer[ColorId::Separator] = withAlpha(ColorId::DisabledText, dark ? 0.3 : 0.1);
-    mixer[ColorId::HeaderSeparator] = withAlpha(ColorId::Text, dark ? 0.12 : 0.08);
+    mixer[ColorId::Separator] = ColorId::Border;
+    mixer[ColorId::HeaderSeparator] = ColorId::Border;
     mixer[ColorId::ItemPressed] = withAlpha(ColorId::Text, dark ? 0.05 : 0.1);
     // Inactive windows keep the blur and halve the see-through instead of going opaque.
     mixer[ColorId::TranslucentWindowBackground] = withAlpha(ColorId::Background, dark ? 0.85 : 0.8);
@@ -57,6 +58,9 @@ void addToolkitColors(ColorMixer& mixer, const Theme& theme)
     mixer[ColorId::SwitchTrack] = withAlpha(ColorId::Text, 0.2);
     mixer[ColorId::SwitchTrackOn] = ColorId::Highlight;
     mixer[ColorId::SwitchHandle] = kWhite;
+    // The handle over the accent track takes the accent's readable ink; on
+    // the light Silver accent of the dark appearance that ink is dark.
+    mixer[ColorId::SwitchHandleOn] = ColorId::HighlightedText;
 
     mixer[ColorId::SliderTrack] = dark ? kWhite.withAlpha(0.3) : kBlack.withAlpha(0.1);
     mixer[ColorId::SliderTrackFilled] = ColorId::Highlight;
@@ -91,13 +95,15 @@ void addToolkitColors(ColorMixer& mixer, const Theme& theme)
     // Flat fills with no edge: white in dark mode and black in light.
     mixer[ColorId::DialogButtonBackground] = (dark ? kWhite : kBlack).withAlpha(0.0756);
     mixer[ColorId::DialogButtonBackgroundPressed] = (dark ? kWhite : kBlack).withAlpha(0.165);
-    mixer[ColorId::DialogButtonProminentText] = kWhite;
+    // The prominent button is filled with the accent, so its label takes
+    // the accent's readable ink, not an assumed white.
+    mixer[ColorId::DialogButtonProminentText] = ColorId::HighlightedText;
     mixer[ColorId::DialogButtonDestructiveText] = kWhite;
     mixer[ColorId::DialogButtonDestructiveBackground] = dark ? Color::rgb(0xEC544C) : Color::rgb(0xEB4C46);
     mixer[ColorId::DialogButtonFocusRing] = withAlpha(ColorId::Highlight, 0.3);
 
     mixer[ColorId::MenuHighlight] = withAlpha(ColorId::Highlight, dark ? 0.82 : 0.9);
-    mixer[ColorId::MenuSeparator] = dark ? kWhite.withAlpha(0.14) : kBlack.withAlpha(0.1);
+    mixer[ColorId::MenuSeparator] = ColorId::Border;
     mixer[ColorId::MenuDisabledText] = withAlpha(ColorId::Text, 0.4);
     mixer[ColorId::MenuShortcutText] = withAlpha(ColorId::Text, 0.5);
     // Dark glass over a bright backdrop washes out a grey chevron, so in

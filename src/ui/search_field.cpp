@@ -79,7 +79,8 @@ void SearchField::paint(Painter& painter)
     const Theme& theme = Theme::current();
     const RectF bounds = localRect();
     const Color fill = m_fill ? m_fill->resolve() : theme.secondBackground;
-    const double radius = bounds.height / 2;
+    // A softly rectangular field, not a pill.
+    const double radius = theme.mediumRadius;
     const bool focused = hasFocus();
     painter.drawRoundedRect(bounds, {radius, 0, Corners::Circular}, fill, 1, focused ? theme.highlight : fill);
     if (focused) {
